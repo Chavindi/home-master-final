@@ -1,0 +1,13 @@
+{
+  "search_type": "laborer",
+  "search_location": "your area",
+  "search_skills": [
+    "plumbing"
+  ],
+  "search_step": "searching",
+  "timestamp": "2025-09-02T14:31:07.798230",
+  "last_intent": "registration",
+  "last_entities": {},
+  "last_message": "i want to register",
+  "search_budget": "i want to register"
+}

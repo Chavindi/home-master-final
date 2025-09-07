@@ -1,0 +1,12 @@
+{
+  "last_intent": "registration",
+  "last_entities": {},
+  "last_message": "i want to register",
+  "registration_step": "role_selection",
+  "system_action": {
+    "type": "navigate",
+    "url": "/register",
+    "message": "Taking you to registration page..."
+  },
+  "timestamp": "2025-09-03T20:55:14.253813"
+}

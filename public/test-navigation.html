@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Navigation Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #response { margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 3px; }
+        #log { margin: 10px 0; padding: 10px; background: #fffbf0; border: 1px solid #ffeaa7; max-height: 200px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧭 Chatbot Navigation Test Page</h1>
+    
+    <div class="test-section info">
+        <h2>📋 Test Instructions</h2>
+        <p>This page will test the chatbot navigation functionality by calling the API directly and checking for system actions.</p>
+        <p><strong>Expected Behavior:</strong> After clicking a test button, you should see the response and then be automatically redirected to the appropriate page after 1.5 seconds.</p>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 Navigation Tests</h2>
+        <button onclick="testNavigation('i need a plumber', '/laborers?skills=plumbing')">Test Plumber Search</button>
+        <button onclick="testNavigation('i want to register', '/register')">Test Registration</button>
+        <button onclick="testNavigation('find jobs', '/jobs')">Test Job Search</button>
+        <button onclick="testNavigation('need electrician', '/laborers?skills=electrical')">Test Electrician Search</button>
+    </div>
+
+    <div class="test-section">
+        <h3>📤 Last Response:</h3>
+        <div id="response">No test run yet</div>
+    </div>
+
+    <div class="test-section">
+        <h3>🔍 Debug Log:</h3>
+        <div id="log">Waiting for test...</div>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        async function testNavigation(message, expectedUrl) {
+            log(`🧪 Testing message: "${message}"`);
+            log(`📍 Expected URL: ${expectedUrl}`);
+            
+            try {
+                const response = await fetch('/api/chatbot/process-message', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: 'nav_test_' + Date.now()
+                    }),
+                });
+
+                log(`📊 HTTP Status: ${response.status}`);
+                
+                const data = await response.json();
+                log(`📦 Response received`);
+                
+                // Display response
+                document.getElementById('response').innerHTML = `
+                    <strong>Reply:</strong> ${data.data?.reply || 'No reply'}<br>
+                    <strong>Intent:</strong> ${data.data?.intent || 'No intent'}<br>
+                    <strong>System Action:</strong> ${data.data?.system_action ? JSON.stringify(data.data.system_action) : 'None'}<br>
+                    <strong>Success:</strong> ${data.success}
+                `;
+
+                if (data.data?.system_action) {
+                    const action = data.data.system_action;
+                    log(`🔄 System Action Found: ${action.type} -> ${action.url}`);
+                    
+                    if (action.type === 'navigate' && action.url) {
+                        if (action.url === expectedUrl) {
+                            log(`✅ URL MATCH: ${action.url}`);
+                        } else {
+                            log(`❌ URL MISMATCH: Expected ${expectedUrl}, got ${action.url}`);
+                        }
+                        
+                        log(`⏰ Starting 1.5-second countdown for navigation...`);
+                        
+                        // Countdown
+                        for (let i = 3; i > 0; i--) {
+                            log(`⏳ Redirecting in ${i}...`);
+                            await new Promise(resolve => setTimeout(resolve, 500));
+                        }
+                        
+                        log(`🚀 NAVIGATING TO: ${action.url}`);
+                        window.location.href = action.url;
+                    } else {
+                        log(`❌ Invalid system action: ${JSON.stringify(action)}`);
+                    }
+                } else {
+                    log(`❌ NO SYSTEM ACTION found in response`);
+                }
+
+            } catch (error) {
+                log(`❌ ERROR: ${error.message}`);
+                console.error('Test error:', error);
+            }
+        }
+
+        // Add CSRF token to head if not present
+        if (!document.querySelector('meta[name="csrf-token"]')) {
+            fetch('/sanctum/csrf-cookie').then(() => {
+                log('✅ CSRF token fetched');
+            }).catch(() => {
+                log('⚠️ Could not fetch CSRF token');
+            });
+        }
+
+        log('🔧 Test page loaded and ready');
+        log('📍 Current URL: ' + window.location.href);
+    </script>
+</body>
+</html>

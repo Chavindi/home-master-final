@@ -1,0 +1,92 @@
+{
+  "intents": {
+    "search_laborers": {
+      "patterns": [
+        "find",
+        "need",
+        "looking for",
+        "search",
+        "hire",
+        "plumber",
+        "electrician",
+        "carpenter",
+        "kandy",
+        "with",
+        "budget",
+        "-200"
+      ],
+      "responses": [],
+      "confidence": 0.8
+    },
+    "search_jobs": {
+      "patterns": [
+        "job",
+        "work",
+        "employment",
+        "opportunity",
+        "post job"
+      ],
+      "responses": [],
+      "confidence": 0.8
+    },
+    "registration": {
+      "patterns": [
+        "register",
+        "sign up",
+        "create account"
+      ],
+      "responses": [],
+      "confidence": 0.8
+    },
+    "booking": {
+      "patterns": [
+        "book",
+        "schedule",
+        "appointment",
+        "hire"
+      ],
+      "responses": [],
+      "confidence": 0.8
+    },
+    "general_help": {
+      "patterns": [
+        "help",
+        "support",
+        "question",
+        "hi",
+        "hello"
+      ],
+      "responses": [],
+      "confidence": 0.8
+    }
+  },
+  "entities": {
+    "skills": [
+      "plumbing",
+      "electrical",
+      "cleaning",
+      "gardening",
+      "carpentry"
+    ],
+    "locations": [
+      "colombo",
+      "kandy",
+      "galle",
+      "jaffna"
+    ],
+    "budget_ranges": [
+      "$50-100",
+      "$100-200",
+      "$200+",
+      "negotiable"
+    ]
+  },
+  "navigation_paths": {
+    "laborers": "/laborers",
+    "jobs": "/jobs",
+    "registration": "/register",
+    "booking": "/booking",
+    "profile": "/profile",
+    "services": "/services"
+  }
+}

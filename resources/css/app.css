@@ -1,0 +1,430 @@
+@import 'tailwindcss';
+@import './velzon.css';
+
+@plugin 'tailwindcss-animate';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Customer Colors (Blues - trust, reliability) */
+    --color-customer-50: #E3F2FD;
+    --color-customer-100: #90CAF9;
+    --color-customer-200: #42A5F5;
+    --color-customer-300: #1E88E5;
+    --color-customer-400: #0D47A1;
+
+    /* Labor Colors (Greens - growth, success) */
+    --color-labor-50: #E8F5E9;
+    --color-labor-100: #A5D6A7;
+    --color-labor-200: #66BB6A;
+    --color-labor-300: #43A047;
+    --color-labor-400: #1B5E20;
+
+    /* Negotiation Colors (Teals - balance, support) */
+    --color-negotiation-50: #E0F2F1;
+    --color-negotiation-100: #80CBC4;
+    --color-negotiation-200: #26A69A;
+    --color-negotiation-300: #00897B;
+    --color-negotiation-400: #004D40;
+
+    /* Communication Colors (Cyans - messaging/chat) */
+    --color-communication-50: #E0F7FA;
+    --color-communication-100: #81D4FA;
+    --color-communication-200: #29B6F6;
+    --color-communication-300: #0288D1;
+    --color-communication-400: #01579B;
+
+    /* Premium Colors (Purples - creativity, premium) */
+    --color-premium-50: #F3E5F5;
+    --color-premium-100: #BA68C8;
+    --color-premium-200: #8E24AA;
+    --color-premium-300: #6A1B9A;
+    --color-premium-400: #4A148C;
+
+    /* Support Colors (Pinks - care, friendliness) */
+    --color-support-50: #FCE4EC;
+    --color-support-100: #F48FB1;
+    --color-support-200: #EC407A;
+    --color-support-300: #D81B60;
+    --color-support-400: #880E4F;
+
+    /* Alert Colors (Reds - alerts, errors, urgent) */
+    --color-alert-50: #FFEBEE;
+    --color-alert-100: #EF9A9A;
+    --color-alert-200: #E53935;
+    --color-alert-300: #C62828;
+    --color-alert-400: #B71C1C;
+
+    /* Activity Colors (Oranges - activity, working) */
+    --color-activity-50: #FFF3E0;
+    --color-activity-100: #FFB74D;
+    --color-activity-200: #FB8C00;
+    --color-activity-300: #EF6C00;
+    --color-activity-400: #E65100;
+
+    /* Pending Colors (Yellows - pending, caution, waiting) */
+    --color-pending-50: #FFFDE7;
+    --color-pending-100: #FFF176;
+    --color-pending-200: #FBC02D;
+    --color-pending-300: #F57F17;
+    --color-pending-400: #F57F17;
+
+    /* Neutral Colors (Grays - neutral, system UI, backgrounds) */
+    --color-neutral-50: #FAFAFA;
+    --color-neutral-100: #E0E0E0;
+    --color-neutral-200: #9E9E9E;
+    --color-neutral-300: #616161;
+    --color-neutral-400: #212121;
+
+
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-neutral-100, currentColor);
+    }
+}
+
+:root {
+    /* Base colors using the new theme */
+    --background: var(--color-neutral-50);
+    --foreground: var(--color-neutral-400);
+    --card: #FFFFFF;
+    --card-foreground: var(--color-neutral-400);
+    --popover: #FFFFFF;
+    --popover-foreground: var(--color-neutral-400);
+    
+    /* Primary: Customer blue for trust and reliability */
+    --primary: var(--color-customer-300);
+    --primary-foreground: #FFFFFF;
+    
+    /* Secondary: Neutral gray */
+    --secondary: var(--color-neutral-100);
+    --secondary-foreground: var(--color-neutral-400);
+    
+    /* Muted: Light neutral */
+    --muted: var(--color-neutral-50);
+    --muted-foreground: var(--color-neutral-200);
+    
+    /* Accent: Activity orange for highlights */
+    --accent: var(--color-activity-200);
+    --accent-foreground: #FFFFFF;
+    
+    /* Destructive: Alert red */
+    --destructive: var(--color-alert-200);
+    --destructive-foreground: #FFFFFF;
+    
+    /* Borders and inputs */
+    --border: var(--color-neutral-100);
+    --input: var(--color-neutral-50);
+    --ring: var(--color-customer-300);
+    
+    /* Chart colors using theme palette */
+    --chart-1: var(--color-customer-300);
+    --chart-2: var(--color-labor-300);
+    --chart-3: var(--color-activity-200);
+    --chart-4: var(--color-premium-200);
+    --chart-5: var(--color-alert-200);
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar colors */
+    --sidebar: var(--color-neutral-50);
+    --sidebar-foreground: var(--color-neutral-400);
+    --sidebar-primary: var(--color-customer-300);
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: var(--color-neutral-100);
+    --sidebar-accent-foreground: var(--color-neutral-400);
+    --sidebar-border: var(--color-neutral-100);
+    --sidebar-ring: var(--color-customer-300);
+}
+
+.dark {
+    /* Dark theme with the new color palette */
+    --background: var(--color-neutral-400);
+    --foreground: var(--color-neutral-50);
+    --card: #2A2A2A;
+    --card-foreground: var(--color-neutral-50);
+    --popover: #2A2A2A;
+    --popover-foreground: var(--color-neutral-50);
+    
+    /* Primary: Brighter customer blue for dark mode */
+    --primary: var(--color-customer-200);
+    --primary-foreground: var(--color-neutral-400);
+    
+    /* Secondary: Dark neutral */
+    --secondary: var(--color-neutral-300);
+    --secondary-foreground: var(--color-neutral-50);
+    
+    /* Muted: Dark neutral */
+    --muted: var(--color-neutral-300);
+    --muted-foreground: var(--color-neutral-200);
+    
+    /* Accent: Activity orange for dark mode */
+    --accent: var(--color-activity-100);
+    --accent-foreground: var(--color-neutral-400);
+    
+    /* Destructive: Alert red for dark mode */
+    --destructive: var(--color-alert-100);
+    --destructive-foreground: var(--color-neutral-400);
+    
+    /* Borders and inputs */
+    --border: var(--color-neutral-300);
+    --input: var(--color-neutral-300);
+    --ring: var(--color-customer-200);
+    
+    /* Chart colors for dark mode */
+    --chart-1: var(--color-customer-200);
+    --chart-2: var(--color-labor-200);
+    --chart-3: var(--color-activity-100);
+    --chart-4: var(--color-premium-100);
+    --chart-5: var(--color-alert-100);
+    
+    /* Sidebar colors for dark mode */
+    --sidebar: var(--color-neutral-300);
+    --sidebar-foreground: var(--color-neutral-50);
+    --sidebar-primary: var(--color-customer-200);
+    --sidebar-primary-foreground: var(--color-neutral-400);
+    --sidebar-accent: var(--color-neutral-300);
+    --sidebar-accent-foreground: var(--color-neutral-50);
+    --sidebar-border: var(--color-neutral-300);
+    --sidebar-ring: var(--color-customer-200);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* Improved focus styles for accessibility */
+    *:focus-visible {
+        outline: 2px solid var(--color-customer-300);
+        outline-offset: 2px;
+    }
+
+    /* Better button and input sizing for touch devices */
+    button, input, select, textarea {
+        min-height: 44px;
+    }
+
+    /* Improved link styling */
+    a {
+        color: var(--color-customer-300);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    a:hover {
+        color: var(--color-customer-400);
+    }
+}
+
+/* Customer-specific styles */
+.customer-primary {
+    background-color: var(--color-customer-300);
+    color: white;
+}
+
+.customer-secondary {
+    background-color: var(--color-customer-50);
+    color: var(--color-customer-400);
+}
+
+.customer-accent {
+    background-color: var(--color-customer-100);
+    color: var(--color-customer-400);
+}
+
+/* Labor-specific styles */
+.labor-primary {
+    background-color: var(--color-labor-300);
+    color: white;
+}
+
+.labor-secondary {
+    background-color: var(--color-labor-50);
+    color: var(--color-labor-400);
+}
+
+.labor-accent {
+    background-color: var(--color-labor-100);
+    color: var(--color-labor-400);
+}
+
+/* Admin-specific styles */
+.admin-primary {
+    background-color: var(--color-premium-300);
+    color: white;
+}
+
+.admin-secondary {
+    background-color: var(--color-premium-50);
+    color: var(--color-premium-400);
+}
+
+.admin-accent {
+    background-color: var(--color-premium-100);
+    color: var(--color-premium-400);
+}
+
+/* Status-specific styles */
+.status-pending {
+    background-color: var(--color-pending-50);
+    color: var(--color-pending-400);
+    border-color: var(--color-pending-200);
+}
+
+.status-active {
+    background-color: var(--color-activity-50);
+    color: var(--color-activity-400);
+    border-color: var(--color-activity-200);
+}
+
+.status-completed {
+    background-color: var(--color-labor-50);
+    color: var(--color-labor-400);
+    border-color: var(--color-labor-200);
+}
+
+.status-error {
+    background-color: var(--color-alert-50);
+    color: var(--color-alert-400);
+    border-color: var(--color-alert-200);
+}
+
+/* Communication styles */
+.communication-primary {
+    background-color: var(--color-communication-300);
+    color: white;
+}
+
+.communication-secondary {
+    background-color: var(--color-communication-50);
+    color: var(--color-communication-400);
+}
+
+/* Support styles */
+.support-primary {
+    background-color: var(--color-support-300);
+    color: white;
+}
+
+.support-secondary {
+    background-color: var(--color-support-50);
+    color: var(--color-support-400);
+}
+
+/* Fix for Leaflet marker icons */
+.leaflet-div-icon {
+    background: transparent;
+    border: none;
+}
+
+.leaflet-control-layers-toggle {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/layers.png');
+}
+
+.leaflet-retina .leaflet-control-layers-toggle {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/layers-2x.png');
+}
+
+/* Accessibility improvements */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border: var(--color-neutral-300);
+        --muted-foreground: var(--color-neutral-200);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
